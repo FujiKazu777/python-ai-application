@@ -1,0 +1,3 @@
+cd <app> && ls -la && find . -type f -not -path './.venv/*' | head -50
+cd <app> && cat -n app.py tools.py gemini_client.py; cat .env.example .gitignore .streamlit/config.toml pyproject.toml README.md; sed 's/=.*/=<redacted>/' .env
+cd <app> && grep -A1 -E '^name = "(streamlit|google-genai|python-dotenv)"' uv.lock; grep -rn "unsafe_allow_html\|components.html\|st.html" --include=*.py .; ls tests

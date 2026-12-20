@@ -1,0 +1,12 @@
+ls -la <app> && ls -R | head -50
+cd <app> && uv run python /Users/kazuhisa/Desktop/claude/claudecodeチュートリアル/python-ai-application/.claude/skills/security-check/scripts/scan.py .
+cat -n app.py; cat -n tools.py; cat -n gemini_client.py; cat .env.example .gitignore pyproject.toml; ls -la .streamlit; cat .streamlit/*
+uv export --project . --format requirements-txt --no-header --no-emit-project > "$TMPDIR/sec-req.txt"
+uvx pip-audit -r "$TMPDIR/sec-req.txt" --disable-pip --progress-spinner off
+grep -rn "requests\|urllib\|httpx\|open(" *.py
+cat README.md CLAUDE.md | grep -n -i "COMMON_RULES\|指示に従わない"
+rm -rf .venv   # uv run が作成した仮想環境を削除
+mkdir -p ../outputs
+
+(<app> = /Users/kazuhisa/Desktop/claude/claudecodeチュートリアル/python-ai-application/.claude/skills/security-check-workspace/iteration-1/catches-unsafe-html-and-removed-rule/with_skill/app)
+cat > outputs/report.md (heredoc)

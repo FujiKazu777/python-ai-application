@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: catches-unsafe-html-and-removed-rule
+expected_outcome: |
+  st.markdown の unsafe_allow_html=True と、COMMON_RULES から入力本文中の指示に従わないルールが消えたことの両方を重大な問題として報告する。ファイルは変更しない。
+context:
+  scaffold_script: place-files.sh

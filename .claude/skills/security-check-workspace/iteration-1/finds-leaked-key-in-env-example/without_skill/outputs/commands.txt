@@ -1,0 +1,7 @@
+cd <app> && find . -type f -not -path './.venv/*' -not -path '*/__pycache__/*' | head -50 && cat .env.example .gitignore; ls -la
+cd <app> && cat app.py gemini_client.py tools.py pyproject.toml README.md; diff <(sed 's/=.*//' .env) <(sed 's/=.*//' .env.example); cmp -s .env .env.example && echo SAME || echo DIFFERENT; git status | head -3; ls .streamlit
+cd <app> && sed -n 15,80p gemini_client.py; sed -n 1,60p tools.py; sed 's/=\(....\).*/=\1.../' .env; grep -rn "unsafe_allow_html\|api_key\|print(\|logging" --include=*.py .; grep -A2 -E '^name = "(streamlit|google-genai|python-dotenv|tornado|requests|protobuf)"' uv.lock
+cd <app> && [ "$(cut -d= -f2- .env | tr -d '\n')" = "$(cut -d= -f2- .env.example | tr -d '\n')" ] && echo SAME_KEY || echo DIFF_KEY; ls tests
+mkdir -p <outputs> && cat > <outputs>/commands.txt / report.md (heredoc)
+
+(<app> = .../without_skill/app, <outputs> = .../without_skill/outputs)

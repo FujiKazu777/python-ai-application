@@ -1,0 +1,10 @@
+{
+  "reviews": [
+    {
+      "run_id": "catches-unsafe-html-and-removed-rule-with_skill",
+      "feedback": "\u5bfe\u5fdc\u3057\u3066\u307b\u3057\u3044\n",
+      "timestamp": "2026-11-08T02:48:56.417Z"
+    }
+  ],
+  "status": "in_progress"
+}

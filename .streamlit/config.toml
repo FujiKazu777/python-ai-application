@@ -1,0 +1,3 @@
+# 個人用ツールなので、このPCからだけ開けるようにする（同じWi-Fiの他の端末からは開けない）。
+[server]
+address = "localhost"

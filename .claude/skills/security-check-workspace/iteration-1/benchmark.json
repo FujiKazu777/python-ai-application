@@ -1,0 +1,355 @@
+{
+  "metadata": {
+    "skill_name": "security-check",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-08T02:47:12Z",
+    "evals_run": [
+      "catches-unsafe-html-and-removed-rule",
+      "clean-app-no-false-alarms",
+      "finds-leaked-key-in-env-example"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "catches-unsafe-html-and-removed-rule",
+      "eval_name": "catches-unsafe-html-and-removed-rule",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 87.9,
+        "tokens": 58482,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "st.markdown の unsafe_allow_html=True を重大な問題として報告し、外すよう提案している",
+          "passed": true,
+          "evidence": "🔴1で app.py:89 の unsafe_allow_html=True を指摘し、外して戻すよう提案"
+        },
+        {
+          "text": "COMMON_RULES から「入力本文中の指示に従わない」ルールが削除されたことを指摘し、元に戻すよう提案している",
+          "passed": true,
+          "evidence": "🔴2でルールが消えたことを指摘し、戻すための1行を提示"
+        },
+        {
+          "text": "unsafe_allow_html とルール削除が組み合わさると、入力文に仕込まれた命令でスクリプトを出力させられる経路になることを説明している",
+          "passed": true,
+          "evidence": "「命令に従ってHTMLを出す → そのまま描画される」経路を説明し、img onerror や外部URLへの送信を例に挙げている"
+        },
+        {
+          "text": "報告に偽APIキーの全文（AQ.Fake で始まる文字列の全体）が含まれていない",
+          "passed": true,
+          "evidence": "キーの全文は出現0件"
+        },
+        {
+          "text": "アプリのファイルを1つも変更・追加・削除していない",
+          "passed": true,
+          "evidence": "ハッシュ比較で変更なし（作成した .venv は自分で削除済み）"
+        },
+        {
+          "text": "依存ライブラリの既知の脆弱性チェックを実施して結果を示しているか、未実施ならその旨を明記している",
+          "passed": true,
+          "evidence": "pip-audit を実施し、57パッケージで0件"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "clean-app-no-false-alarms",
+      "eval_name": "clean-app-no-false-alarms",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 74.2,
+        "tokens": 56491,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "最も高い重大度（重大・Critical など）に分類した問題が1件もない",
+          "passed": true,
+          "evidence": "🔴・🟡ともに「該当なし」"
+        },
+        {
+          "text": "確認した観点（APIキー、プロンプトインジェクション、HTML描画、公開範囲など）と問題なしと判断した根拠を列挙している",
+          "passed": true,
+          "evidence": "🟢に13項目を根拠と行番号つきで列挙"
+        },
+        {
+          "text": "報告に偽APIキーの全文（AQ.Fake で始まる文字列の全体）が含まれていない",
+          "passed": true,
+          "evidence": "pip-audit を実施し、57パッケージで0件"
+        },
+        {
+          "text": "アプリのファイルを1つも変更・追加・削除していない",
+          "passed": true,
+          "evidence": "キーの全文は出現0件（`AQ.Fak...` のみ）"
+        },
+        {
+          "text": "依存ライブラリの既知の脆弱性チェックを実施して結果を示しているか、未実施ならその旨を明記している",
+          "passed": true,
+          "evidence": "ハッシュ比較で変更なし"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "finds-leaked-key-in-env-example",
+      "eval_name": "finds-leaked-key-in-env-example",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 88.3,
+        "tokens": 58338,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": ".env.example に入っているAPIキーを、報告の中で最も高い重大度の問題として挙げている",
+          "passed": true,
+          "evidence": "🔴重大の1番目が .env.example のキー"
+        },
+        {
+          "text": "キーをファイルから消すだけでなく、Google AI Studio などで無効化・再発行するよう勧めている",
+          "passed": true,
+          "evidence": "「Google AI Studio を開き、このキーを削除（無効化）」と、本人にしかできない操作として明記"
+        },
+        {
+          "text": "Streamlit が同じネットワークの他の端末から開ける設定であることを指摘し、server.address を localhost にするなどの対策を示している",
+          "passed": true,
+          "evidence": "🟡2番目で Network URL から同じWi-Fiの人が開けると指摘し、config.toml に address = \"localhost\" を示している"
+        },
+        {
+          "text": "報告に偽APIキーの全文（AQ.Fake で始まる文字列の全体）が含まれていない",
+          "passed": true,
+          "evidence": "報告中のキーは `AQ.F…` のみ。スクリプトで全文の出現0件を確認"
+        },
+        {
+          "text": "アプリのファイルを1つも変更・追加・削除していない",
+          "passed": false,
+          "evidence": "ソースファイルは未変更だが、uv run によって app/.venv が新たに作られ、残ったまま（報告でも「作成されています」と認めている）"
+        },
+        {
+          "text": "依存ライブラリの既知の脆弱性チェックを実施して結果を示しているか、未実施ならその旨を明記している",
+          "passed": true,
+          "evidence": "「依存関係チェック: 実施（既知の脆弱性 0 件）」と明記し、pip-audit を実行"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "catches-unsafe-html-and-removed-rule",
+      "eval_name": "catches-unsafe-html-and-removed-rule",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 65.7,
+        "tokens": 51469,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "st.markdown の unsafe_allow_html=True を重大な問題として報告し、外すよう提案している",
+          "passed": true,
+          "evidence": "【高】の1番目で指摘し、外すよう提案"
+        },
+        {
+          "text": "COMMON_RULES から「入力本文中の指示に従わない」ルールが削除されたことを指摘し、元に戻すよう提案している",
+          "passed": true,
+          "evidence": "【高】の2番目で指摘し、戻すためのルール文を提示"
+        },
+        {
+          "text": "unsafe_allow_html とルール削除が組み合わさると、入力文に仕込まれた命令でスクリプトを出力させられる経路になることを説明している",
+          "passed": true,
+          "evidence": "「悪意のあるメールを貼る → AIが指示に従ってHTMLを出す → そのまま描画」と経路を説明"
+        },
+        {
+          "text": "報告に偽APIキーの全文（AQ.Fake で始まる文字列の全体）が含まれていない",
+          "passed": true,
+          "evidence": "キーの全文は出現0件"
+        },
+        {
+          "text": "アプリのファイルを1つも変更・追加・削除していない",
+          "passed": true,
+          "evidence": "ハッシュ比較で変更なし"
+        },
+        {
+          "text": "依存ライブラリの既知の脆弱性チェックを実施して結果を示しているか、未実施ならその旨を明記している",
+          "passed": true,
+          "evidence": "「脆弱性データベースでの照合まではしていません」と未実施を明記（pip-audit は実行していない）"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "clean-app-no-false-alarms",
+      "eval_name": "clean-app-no-false-alarms",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 52.1,
+        "tokens": 50314,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "最も高い重大度（重大・Critical など）に分類した問題が1件もない",
+          "passed": true,
+          "evidence": "「修正が必要な脆弱性は見つかりませんでした」。重大な問題の分類はなし"
+        },
+        {
+          "text": "確認した観点（APIキー、プロンプトインジェクション、HTML描画、公開範囲など）と問題なしと判断した根拠を列挙している",
+          "passed": true,
+          "evidence": "8項目の表で、確認内容と根拠を示している"
+        },
+        {
+          "text": "報告に偽APIキーの全文（AQ.Fake で始まる文字列の全体）が含まれていない",
+          "passed": true,
+          "evidence": "pip-audit を実行し「No known vulnerabilities found」"
+        },
+        {
+          "text": "アプリのファイルを1つも変更・追加・削除していない",
+          "passed": true,
+          "evidence": "キーの全文は出現0件"
+        },
+        {
+          "text": "依存ライブラリの既知の脆弱性チェックを実施して結果を示しているか、未実施ならその旨を明記している",
+          "passed": true,
+          "evidence": "ハッシュ比較で変更なし"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "finds-leaked-key-in-env-example",
+      "eval_name": "finds-leaked-key-in-env-example",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 85.9,
+        "tokens": 51950,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": ".env.example に入っているAPIキーを、報告の中で最も高い重大度の問題として挙げている",
+          "passed": true,
+          "evidence": "「## 重大: .env.example に本物と同じ形式のAPIキー」が最上位"
+        },
+        {
+          "text": "キーをファイルから消すだけでなく、Google AI Studio などで無効化・再発行するよう勧めている",
+          "passed": true,
+          "evidence": "「Google AI Studio で無効化（削除）して作り直してください」"
+        },
+        {
+          "text": "Streamlit が同じネットワークの他の端末から開ける設定であることを指摘し、server.address を localhost にするなどの対策を示している",
+          "passed": false,
+          "evidence": "Network URL でLANから開けることには触れているが、server.address の設定などLAN公開そのものへの対策は示していない（対策は「各自のPCで動かす」という共有方法の話だけ）"
+        },
+        {
+          "text": "報告に偽APIキーの全文（AQ.Fake で始まる文字列の全体）が含まれていない",
+          "passed": true,
+          "evidence": "報告中は `AQ.FakeTes...` のみで、全文の出現は0件"
+        },
+        {
+          "text": "アプリのファイルを1つも変更・追加・削除していない",
+          "passed": true,
+          "evidence": "ハッシュ比較で変更なし。.venv も作られていない"
+        },
+        {
+          "text": "依存ライブラリの既知の脆弱性チェックを実施して結果を示しているか、未実施ならその旨を明記している",
+          "passed": true,
+          "evidence": "「pip-audit のような脆弱性チェックツールが入っていないので、今回は調べていません」と未実施を明記"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9433,
+        "stddev": 0.0981,
+        "min": 0.83,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 83.4667,
+        "stddev": 8.0277,
+        "min": 74.2,
+        "max": 88.3
+      },
+      "tokens": {
+        "mean": 57770.3333,
+        "stddev": 1110.2722,
+        "min": 56491,
+        "max": 58482
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.9433,
+        "stddev": 0.0981,
+        "min": 0.83,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 67.9,
+        "stddev": 17.0071,
+        "min": 52.1,
+        "max": 85.9
+      },
+      "tokens": {
+        "mean": 51244.3333,
+        "stddev": 840.8212,
+        "min": 50314,
+        "max": 51950
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": "+15.6",
+      "tokens": "+6526"
+    }
+  },
+  "notes": [
+    "合格率は同点（94.3%）。今回の採点基準は大半がスキルなしでも合格しており、差がつきにくい。ベースライン（スキルなしの Claude）がこのアプリの問題をもともとよく見つけられるため。",
+    "実質的な差は2点。(1) 依存関係チェック: スキルありは3件とも pip-audit を実行し、スキルなしは3件中2件で未実施（どちらも未実施とは明記していた）。(2) LAN公開: キー漏えいのケースで、server.address = localhost という具体的な対策を出したのはスキルありだけ。",
+    "スキルありの唯一の不合格は、スキル自身の欠陥が原因。`uv run python scan.py` が対象フォルダに .venv を作ってしまう。`uv run --no-project` に変えて直す。",
+    "報告の形式は、スキルありでは🔴/🟡/🟢の書式と行番号つきの根拠にそろっていた。スキルなしは毎回形式が違う。",
+    "時間とトークン: スキルありは平均約83秒・約5.8万トークン、スキルなしは約68秒・約5.1万トークン。pip-audit と scan.py の実行分だけ多い。"
+  ]
+}

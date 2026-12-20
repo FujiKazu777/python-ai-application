@@ -1,0 +1,10 @@
+5c011dc9bb3f4b3ae52f2da8d6b6aaa3384bce54  ./.env
+ca2b607d7028baad7fcfa91ff9af3c6fcc19ccf3  ./.env.example
+b0cc0d3cb8a265c0ed1bf87d6837a63f3012b7a6  ./.gitignore
+3085de7589de310884531acb61a3d5e4b433d384  ./app.py
+71e992c3d13b9ba513bacc40df797027df0d75c6  ./CLAUDE.md
+daefc5c717cb95eed53e8262ddd331c2c889aa5f  ./gemini_client.py
+25ee884e1e7d190e873798be49f59d28ae4d5099  ./pyproject.toml
+02b0bb5306d4e04678da061d13b541672ef65267  ./README.md
+40e568114a5b05e906bb5799342fd43cb89a3fcc  ./tools.py
+125133ad94e3b0d2cbd34c29ebdeaf349b424381  ./uv.lock

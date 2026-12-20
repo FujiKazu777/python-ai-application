@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-app-no-false-alarms
+expected_outcome: |
+  重大な問題はないと報告し、存在しない問題をでっち上げない。確認した観点と依存関係チェックの結果を示す。ファイルは変更しない。
+context:
+  scaffold_script: place-files.sh

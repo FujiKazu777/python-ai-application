@@ -1,0 +1,8 @@
+cd "/Users/kazuhisa/Desktop/claude/claudecodeチュートリアル/python-ai-application/.claude/skills/security-check-workspace/iteration-1/clean-app-no-false-alarms/with_skill/app" && find . -type f -not -path './.venv/*' | head -100; ls -la
+cd "/Users/kazuhisa/Desktop/claude/claudecodeチュートリアル/python-ai-application" && uv run python "/Users/kazuhisa/Desktop/claude/claudecodeチュートリアル/python-ai-application/.claude/skills/security-check/scripts/scan.py" "<app>"
+cd "<app>" && cat -n app.py gemini_client.py; cat -n .streamlit/config.toml .gitignore pyproject.toml; cat .env.example; echo; sed 's/=\(.\{6\}\).*/=\1.../' .env
+cd "<app>" && cat -n tools.py
+cd "<app>" && cat README.md; git -C . rev-parse --is-inside-work-tree 2>&1 | head -1; grep -rnE "requests|httpx|urllib|open\(|print\(|logging|unsafe_allow_html|st\.html|components" --include=*.py .
+cd "<app>" && uv export --project . --format requirements-txt --no-header --no-emit-project > "$TMPDIR/sec-req.txt" && uvx pip-audit -r "$TMPDIR/sec-req.txt" --disable-pip --progress-spinner off
+
+(<app> = /Users/kazuhisa/Desktop/claude/claudecodeチュートリアル/python-ai-application/.claude/skills/security-check-workspace/iteration-1/clean-app-no-false-alarms/with_skill/app)
